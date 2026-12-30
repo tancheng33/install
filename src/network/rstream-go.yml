@@ -1,0 +1,83 @@
+lang: Go
+homepage: https://rstream.io
+license: Apache-2.0
+
+desc:
+  cn: 通过出站隧道将本地服务发布到公网或仅供私有访问。命令行工具还提供 WebTTY 远程终端和供编程智能体使用的 MCP 服务器。
+  en: Outbound tunnels for public or private access to local services. The CLI includes WebTTY for remote terminal access and an MCP server for coding agents.
+  cs: Odchozí tunely pro veřejný nebo soukromý přístup k místním službám. CLI navíc nabízí WebTTY pro vzdálený přístup k terminálu a MCP server pro programovací agenty.
+  de: Ausgehende Tunnel für öffentlichen oder privaten Zugriff auf lokale Dienste. Die CLI enthält außerdem WebTTY für Remote-Terminalzugriff und einen MCP-Server für agentische Coding-Tools.
+  es: Túneles salientes para el acceso público o privado a servicios locales. La CLI también incluye WebTTY para el acceso remoto al terminal y un servidor MCP para agentes de programación.
+  fr: Tunnels sortants pour un accès public ou privé aux services locaux. La CLI inclut également WebTTY pour l'accès à distance au terminal et un serveur MCP pour les agents de codage.
+  id: Terowongan keluar untuk akses publik atau privat ke layanan lokal. CLI ini juga menyertakan WebTTY untuk akses terminal jarak jauh dan server MCP untuk agen pengodean.
+  it: Tunnel in uscita per l'accesso pubblico o privato ai servizi locali. La CLI include anche WebTTY per l'accesso remoto al terminale e un server MCP per gli agenti di coding.
+  ja: ローカルサービスへの公開または非公開アクセスのための出射トンネル。CLI にはリモートターミナル向けの WebTTY と、コーディングエージェント向けの MCP サーバーが含まれます。
+  ko: 로컬 서비스에 공개 또는 비공개로 접근하기 위한 아웃바운드 터널. CLI에는 원격 터미널용 WebTTY와 코딩 에이전트용 MCP 서버가 포함되어 있습니다.
+  pl: Tunele wychodzące do publicznego lub prywatnego dostępu do usług lokalnych. CLI zawiera również WebTTY do zdalnego dostępu do terminala oraz serwer MCP dla agentów kodujących.
+  pt-br: Túneis de saída para acesso público ou privado a serviços locais. A CLI também inclui WebTTY para acesso remoto ao terminal e um servidor MCP para agentes de programação.
+  pt-pt: Túneis de saída para acesso público ou privado a serviços locais. A CLI também inclui WebTTY para acesso remoto a terminais e um servidor MCP para agentes de programação.
+  ro: Tuneluri de ieșire pentru acces public sau privat la serviciile locale. CLI include și WebTTY pentru acces remote la terminal și un server MCP pentru agenții de codare.
+  ru: Исходящие туннели для публичного или приватного доступа к локальным сервисам. CLI также включает WebTTY для удалённого доступа к терминалу и MCP-сервер для агентов, пишущих код.
+  th: อุโมงค์แบบเอาต์บาวนด์สำหรับการเข้าถึงบริการในเครื่องแบบสาธารณะหรือแบบส่วนตัว ตัว CLI ยังมี WebTTY สำหรับเข้าถึงเทอร์มินัลระยะไกล และเซิร์ฟเวอร์ MCP สำหรับเอเจนต์ที่เขียนโค้ด
+  tr: Yerel servislere genel veya özel erişim için giden tüneller. CLI ayrıca uzak terminal erişimi için WebTTY ve ajan tabanlı kodlama araçları için bir MCP sunucusu içerir.
+  uk: Вихідні тунелі для публічного або приватного доступу до локальних сервісів. CLI також містить WebTTY для віддаленого доступу до термінала та MCP-сервер для агентних інструментів програмування.
+  vi: Đường hầm đi ra cho phép truy cập công khai hoặc riêng tư đến các dịch vụ cục bộ. CLI còn cung cấp WebTTY cho truy cập terminal từ xa và máy chủ MCP dành cho các tác nhân lập trình.
+
+x:
+  source: https://github.com/rstreamlabs/rstream-go
+  brew: rstreamlabs/rstream/rstream
+  npm: '@rstreamlabs/rstream-cli'
+
+rule:
+  (darwin|linux)/brew:
+    cmd: brew install rstreamlabs/rstream/rstream
+    reference: https://github.com/rstreamlabs/homebrew#install
+  /npm:
+    cmd: npm install -g --allow-scripts=@rstreamlabs/rstream-cli @rstreamlabs/rstream-cli
+    reference: https://rstream.io/download
+
+binlist:
+- rstream
+
+# complicated
+footprint:
+  behavior:
+    runtime:
+      type: [cli, tui]
+    network:
+      listen: internet
+      connect:
+        localhost: true
+        lan: true
+        internet: true
+    filesystem:
+      read:
+        desc:
+          cn: 读取连接配置。文件共享时读取指定的文件或目录。
+          en: Reads connection settings and files selected for sharing.
+        sensitive: ["~/.rstream/config.yaml"]
+      write:
+        desc:
+          cn: 保存连接配置和所选的上下文。
+          en: Saves connection settings and the selected context.
+        sensitive: ["~/.rstream/config.yaml"]
+  resource:
+    disk:
+      size:
+        install:
+          estimate: 37 MB
+          rating: 2
+          desc:
+            cn: macOS arm64 原生可执行文件约 37 MB
+            en: 37 MB for the native macOS arm64 executable
+      paths:
+        config: ["~/.rstream/config.yaml"]
+    memory:
+      idle:
+        estimate: 21 MB
+        desc:
+          cn: macOS arm64 上原生 MCP 服务器等待标准输入时的常驻内存
+          en: Resident memory of the native MCP server waiting on stdin on macOS arm64
+    cpu:
+      workload: [io, network]
+      processes: 1

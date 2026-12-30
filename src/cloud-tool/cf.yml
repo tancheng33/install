@@ -1,0 +1,93 @@
+lang: TypeScript
+homepage: https://github.com/cloudflare/cf
+license: MIT OR Apache-2.0
+desc:
+  cn: Cloudflare 官方的命令行工具，以 JSON 为默认输出接口，可在终端中管理整个 Cloudflare API（Workers、D1、R2、KV、Pages 等）
+  en: The agentic CLI for the entire Cloudflare API - manage Workers, D1, R2, KV, Pages and more from the terminal
+  cs: Agentní CLI pro celé rozhraní API Cloudflare – spravujte Workers, D1, R2, KV, Pages a další přímo z terminálu
+  de: Die agentische CLI für die gesamte Cloudflare-API – verwalten Sie Workers, D1, R2, KV, Pages und mehr vom Terminal aus
+  es: La CLI agéntica para toda la API de Cloudflare – gestione Workers, D1, R2, KV, Pages y más desde la terminal
+  fr: La CLI agentique pour toute l'API Cloudflare – gérez Workers, D1, R2, KV, Pages et plus depuis le terminal
+  id: CLI agenik untuk seluruh API Cloudflare – kelola Workers, D1, R2, KV, Pages, dan lainnya dari terminal
+  it: La CLI agentica per l'intera API di Cloudflare – gestisci Workers, D1, R2, KV, Pages e altro dal terminale
+  ja: Cloudflare API 全体を扱うエージェント型 CLI。Workers、D1、R2、KV、Pages などをターミナルから管理できます
+  ko: Cloudflare API 전체를 위한 에이전트형 CLI — 터미널에서 Workers, D1, R2, KV, Pages 등을 관리하세요
+  pl: Agentyczne CLI dla całego API Cloudflare — zarządzaj Workers, D1, R2, KV, Pages i nie tylko z terminala
+  pt-br: A CLI agêntica para toda a API da Cloudflare — gerencie Workers, D1, R2, KV, Pages e mais pelo terminal
+  pt-pt: A CLI agêntica para toda a API da Cloudflare — faça a gestão de Workers, D1, R2, KV, Pages e mais a partir do terminal
+  ro: CLI agentic pentru întregul API Cloudflare — gestionați Workers, D1, R2, KV, Pages și altele din terminal
+  ru: Агентный CLI для всего API Cloudflare — управляйте Workers, D1, R2, KV, Pages и не только из терминала
+  th: CLI แบบเอเจนต์สำหรับ Cloudflare API ทั้งหมด — จัดการ Workers, D1, R2, KV, Pages และอื่น ๆ จากเทอร์มินัล
+  tr: Cloudflare API'sinin tamamı için ajan tabanlı CLI — Workers, D1, R2, KV, Pages ve fazlasını terminalden yönetin
+  uk: Агентний CLI для всього API Cloudflare — керуйте Workers, D1, R2, KV, Pages та іншим із термінала
+  vi: CLI dựa trên agent cho toàn bộ API Cloudflare — quản lý Workers, D1, R2, KV, Pages và hơn thế ngay trên terminal
+x:
+  source: https://github.com/cloudflare/cf
+  npm: cf
+rule:
+  /npm:
+    cmd: npm install -g cf
+    reference: https://developers.cloudflare.com/cf/
+    dsnap: cf
+  /yarn:
+    cmd: yarn global add cf
+    reference: https://developers.cloudflare.com/cf/
+  /pnpm:
+    cmd: pnpm add --global cf
+    reference: https://developers.cloudflare.com/cf/
+    
+binlist:
+  - cf
+
+# complicated
+footprint:
+  behavior:
+    runtime:
+      type: cli
+    network:
+      listen: none
+      connect:
+        localhost: false
+        lan: false
+        internet: true
+    filesystem:
+      read:
+        desc:
+          cn: 读取配置文件
+          en: Reads config files
+        sensitive: []
+  resource:
+    disk:
+      size:
+        install:
+          estimate: 20 MB
+          rating: 2
+          desc:
+            cn: 约 20 MB（估算）
+            en: ~20 MB estimated
+        download:
+          estimate: 5 MB
+          desc:
+            cn: 约 5 MB 下载
+            en: ~5 MB download
+      paths:
+        data: []
+        config: []
+    memory:
+      idle:
+        estimate: 40 MB
+        desc:
+          cn: 约 40 MB（估算）
+          en: ~40 MB estimated
+    cpu:
+      workload: ['compute', 'network']
+      processes: 1
+      peak:
+        rating: 2
+        desc:
+          cn: 低
+          en: Low
+  platform:
+    win: full
+    linux: full
+    darwin: full

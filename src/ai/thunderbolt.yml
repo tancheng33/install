@@ -1,0 +1,94 @@
+lang: TypeScript
+homepage: https://thunderbolt.io
+license: MPL-2.0
+desc:
+  cn: Thunderbird 推出的开源单文件终端 AI 代理（thunderbolt），可直接在终端中驱动 bash、read、write、edit、webfetch 等工具，并接入 Anthropic、OpenAI、Google、xAI 等自选模型；它是开源 AI 工作台 Thunderbolt 的命令行端
+  en: The open-source single-binary terminal AI agent from Thunderbird (thunderbolt) - drive bash, read, write, edit and webfetch straight from your terminal and bring your own Anthropic, OpenAI, Google or xAI models; it is the command-line end of the open-source Thunderbolt AI workspace
+  cs: Open-source agent AI v jediném souboru od Thunderbirdu (thunderbolt) – spusťte bash, read, write, edit a webfetch přímo z terminálu a použijte vlastní modely od Anthropic, OpenAI, Google či xAI; je to příkazová část open-source pracovního prostoru Thunderbolt
+  de: Der quelloffene Single-Binary-Terminal-KI-Agent von Thunderbird (thunderbolt) – steuern Sie bash, read, write, edit und webfetch direkt aus dem Terminal und nutzen Sie eigene Modelle von Anthropic, OpenAI, Google oder xAI; er ist die Kommandozeilen-Seite des quelloffenen KI-Arbeitsbereichs Thunderbolt
+  es: El agente de IA de terminal en un único archivo y de código abierto de Thunderbird (thunderbolt) – ejecuta bash, read, write, edit y webfetch desde la terminal y usa tus propios modelos de Anthropic, OpenAI, Google o xAI; es el lado de línea de comandos del espacio de trabajo de IA Thunderbolt
+  fr: L'agent IA terminal mono-binaire open source de Thunderbird (thunderbolt) – pilotez bash, read, write, edit et webfetch depuis le terminal et bringez vos propres modèles Anthropic, OpenAI, Google ou xAI ; c'est la partie ligne de commande de l'espace de travail IA open source Thunderbolt
+  id: Agen AI terminal satu berkas sumber terbuka dari Thunderbird (thunderbolt) — jalankan bash, read, write, edit, dan webfetch langsung dari terminal dan gunakan model pilihan Anda dari Anthropic, OpenAI, Google, atau xAI; ini adalah sisi baris perintah dari workspace AI sumber terbuka Thunderbolt
+  it: L'agente AI terminale a binario singolo e open source di Thunderbird (thunderbolt) – esegui bash, read, write, edit e webfetch direttamente dal terminale e usa i tuoi modelli di Anthropic, OpenAI, Google o xAI; è il lato linea di comando del workspace IA open source Thunderbolt
+  ja: Thunderbird が推出的オープンソースの単一バイナリ端末 AI エージェント（thunderbolt）。bash、read、write、edit、webfetch をターミナルから直接動かせ、Anthropic、OpenAI、Google、xAI など自分で選んだモデルを接続できます。オープンソースの AI ワークスペース Thunderbolt のコマンドライン版です
+  ko: Thunderbird의 오픈 소스 단일 바이너리 터미널 AI 에이전트(thunderbolt) — bash, read, write, edit, webfetch를 터미널에서 바로 구동하고 Anthropic, OpenAI, Google, xAI 등 원하는 모델을 연결하세요. 오픈 소스 AI 워크스페이스 Thunderbolt의 명령줄 버전입니다
+  pl: Otwartoźródłowy, jednoplikowy agent AI terminala od Thunderbirda (thunderbolt) – uruchamiaj bash, read, write, edit i webfetch wprost z terminala i używaj własnych modeli Anthropic, OpenAI, Google czy xAI; to wersja wiersza poleceń otwartoźródłowego obszaru roboczego AI Thunderbolt
+  pt-br: Agente de IA de terminal em arquivo único e de código aberto da Thunderbird (thunderbolt) — execute bash, read, write, edit e webfetch direto do terminal e use seus próprios modelos da Anthropic, OpenAI, Google ou xAI; é o lado de linha de comando do workspace de IA de código aberto Thunderbolt
+  pt-pt: Agente de IA de terminal num único ficheiro e de código aberto da Thunderbird (thunderbolt) — execute bash, read, write, edit e webfetch diretamente a partir do terminal e use os seus próprios modelos da Anthropic, OpenAI, Google ou xAI; é o lado de linha de comandos do espaço de trabalho de IA de código aberto Thunderbolt
+  ro: Agentul AI de terminal într-un singur fișier, open source, de la Thunderbird (thunderbolt) – rulați bash, read, write, edit și webfetch direct din terminal și folosiți modelele proprii de la Anthropic, OpenAI, Google sau xAI; este partea de linie de comandă a spațiului de lucru AI open source Thunderbolt
+  ru: Открытый однофайловый терминальный ИИ-агент от Thunderbird (thunderbolt) — запускайте bash, read, write, edit и webfetch прямо из терминала и подключайте собственные модели Anthropic, OpenAI, Google или xAI; это командная часть открытого рабочего пространства Thunderbolt
+  th: เอเจนต์ AI เทอร์มินัลแบบไฟล์เดียวและโอเพนซอร์สจาก Thunderbird (thunderbolt) — สั่ง bash, read, write, edit และ webfetch ได้จากเทอร์มินัลโดยตรง พร้อมใช้โมเดลของคุณเองจาก Anthropic, OpenAI, Google หรือ xAI; เป็นส่วนคำสั่งของเวิร์กสเปซ AI โอเพนซอร์ส Thunderbolt
+  tr: Thunderbird'ın açık kaynaklı, tek dosyalık terminal yapay zekâ ajanı (thunderbolt) — bash, read, write, edit ve webfetch araçlarını doğrudan terminalden çalıştırın, Anthropic, OpenAI, Google veya xAI modellerinizi kullanın; açık kaynaklı Thunderbolt AI çalışma alanının komut satırı tarafıdır
+  uk: Відкритий однофайловий термінальний ШІ-агент від Thunderbird (thunderbolt) — запускайте bash, read, write, edit і webfetch просто з термінала та підключайте власні моделі Anthropic, OpenAI, Google чи xAI; це командна частина відкритого робочого простору Thunderbolt
+  vi: Tác nhân AI terminal một tệp, mã nguồn mở, từ Thunderbird (thunderbolt) — chạy bash, read, write, edit và webfetch ngay trên terminal và dùng mô hình của riêng bạn từ Anthropic, OpenAI, Google hay xAI; đây là phần dòng lệnh của không gian làm việc AI mã nguồn mở Thunderbolt
+x:
+  source: https://github.com/thunderbird/thunderbolt
+  eget: thunderbird/thunderbolt
+rule:
+  /eget:
+    cmd: x eget thunderbird/thunderbolt
+    reference: https://github.com/thunderbird/thunderbolt/blob/main/cli/README.md#install
+  /curl:
+    cmd: curl -fsSL https://raw.githubusercontent.com/thunderbird/thunderbolt/main/install.sh | sh
+    reference: https://github.com/thunderbird/thunderbolt/blob/main/cli/README.md#install
+binlist:
+  - thunderbolt
+
+# complicated
+footprint:
+  behavior:
+    runtime:
+      type: ['cli', 'interactive']
+    network:
+      listen: none
+      connect:
+        localhost: true
+        lan: false
+        internet: true
+    filesystem:
+      read:
+        desc:
+          cn: 读取工作目录中的文件与配置
+          en: Reads files and config in the working directory
+        sensitive:
+          - ~/.ssh/id_*
+          - ./.env
+      write:
+        desc:
+          cn: 在工作目录中写入与修改文件
+          en: Writes and modifies files in the working directory
+  resource:
+    disk:
+      size:
+        install:
+          estimate: 105 MB
+          rating: 3
+          desc:
+            cn: 约 105 MB（估算，macOS/arm64 单文件二进制）
+            en: ~105 MB estimated (macOS/arm64 single binary)
+        download:
+          estimate: 105 MB
+          desc:
+            cn: 约 105 MB 下载 (macOS/arm64)
+            en: ~105 MB download (macOS/arm64)
+      paths:
+        data: []
+        config: []
+    memory:
+      idle:
+        estimate: 40 MB
+        desc:
+          cn: 约 40 MB（估算）
+          en: ~40 MB estimated
+    cpu:
+      workload: ['compute', 'network']
+      processes: 1
+      peak:
+        rating: 3
+        desc:
+          cn: 中等
+          en: Moderate
+  platform:
+    win: none
+    linux: full
+    darwin: partial

@@ -1,0 +1,85 @@
+lang: TypeScript
+homepage: https://jasperapp.io
+license: MIT
+desc:
+  cn: 面向 GitHub 的灵活强大的议题阅读器，可自由组合并实时追踪各类 issue
+  en: A flexible and powerful issue reader for GitHub
+  cs: Flexibilní a výkonný čtenář issues pro GitHub – čtěte, sledujte a objevujte aktivní issues
+  de: Ein flexibler und leistungsstarker Issue-Reader für GitHub – Issues lesen, verfolgen und entdecken
+  es: Un lector de incidencias flexible y potente para GitHub – lee, sigue y descubre incidencias activas
+  fr: Un lecteur d'issues souple et puissant pour GitHub – lisez, suivez et découvrez les issues actives
+  id: Pembaca issue yang fleksibel dan kuat untuk GitHub – baca, lacak, dan temukan issue aktif
+  it: Un lettore di issue flessibile e potente per GitHub – leggi, traccia e scopri le issue attive
+  ja: GitHub 向けの柔軟な高性能なイシューリーダー。条件を組み合わせ、アクティブな issue を自由に読めます
+  ko: GitHub을 위한 유연하고 강력한 이슈 리더 — 활성 이슈를 자유롭게 조합해 읽고 추적하세요
+  pl: Elastyczny i potężny czytnik issue dla GitHuba — czytaj, śledź i odkrywaj aktywne issue
+  pt-br: Um leitor de issues flexível e poderoso para o GitHub — leia, acompanhe e descubra issues ativas
+  pt-pt: Um leitor de issues flexível e poderoso para o GitHub — leia, acompanhe e descubra issues ativas
+  ro: Un cititor de issue-uri flexibil și puternic pentru GitHub — citiți, urmăriți și descoperiți issue-uri active
+  ru: Гибкий и мощный просмотрщик issue для GitHub — читайте, отслеживайте и находите активные задачи
+  th: ตัวอ่าน issue ที่ยืดหยุ่นและทรงพลังสำหรับ GitHub — อ่าน ติดตาม และค้นพบ issue ที่ใช้งานอยู่
+  tr: GitHub için esnek ve güçlü bir issue okuyucu – aktif issue'ları okuyun, izleyin ve keşfedin
+  uk: Гнучкий і потужний читач issue для GitHub — читайте, відстежуйте та знаходьте активні задачі
+  vi: Trình đọc issue linh hoạt và mạnh mẽ cho GitHub — đọc, theo dõi và khám phá các issue đang hoạt động
+x:
+  source: https://github.com/jasperapp/jasper
+  brew: jasper-app
+rule:
+  /brew:
+    cmd: brew install --cask jasper-app
+    reference: https://formulae.brew.sh/cask/jasper-app
+binlist:
+  - Jasper
+
+# complicated
+footprint:
+  behavior:
+    runtime:
+      type: gui
+    network:
+      listen: none
+      connect:
+        localhost: false
+        lan: false
+        internet: true
+    filesystem:
+      read:
+        desc:
+          cn: 读取配置文件
+          en: Reads config files
+        sensitive: []
+  resource:
+    disk:
+      size:
+        install:
+          estimate: 300 MB
+          rating: 4
+          desc:
+            cn: 约 300 MB（估算）
+            en: ~300 MB estimated
+        download:
+          estimate: 122 MB
+          desc:
+            cn: 约 122 MB 下载 (macOS/arm64)
+            en: ~122 MB download (macOS/arm64)
+      paths:
+        data: []
+        config: []
+    memory:
+      idle:
+        estimate: 150 MB
+        desc:
+          cn: 约 150 MB（估算）
+          en: ~150 MB estimated
+    cpu:
+      workload: ['compute', 'network']
+      processes: 4
+      peak:
+        rating: 2
+        desc:
+          cn: 低
+          en: Low
+  platform:
+    win: partial
+    linux: partial
+    darwin: full
